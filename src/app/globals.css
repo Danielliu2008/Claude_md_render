@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * { border-color: rgba(31, 30, 29, 0.15); }
+  body {
+    background: rgb(250, 249, 245);
+    color: rgb(20, 20, 19);
+    margin: 0;
+  }
+}
+
+.dark body {
+  background: rgb(28, 28, 26);
+  color: rgb(230, 229, 225);
+}
