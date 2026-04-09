@@ -165,7 +165,7 @@ function ClaudeStyles() {
 .cm h2 { font-size: 18px; line-height: 26.4px; margin: 0 0 -4px; padding-left: 8px; }
 .cm h3 { font-size: 16px; line-height: 24px; margin: 8px 0 -4px; padding-left: 8px; }
 .cm h4 { font-size: 15px; line-height: 24px; margin: 8px 0 -4px; padding-left: 8px; }
-.cm p { font-size: 16px; font-weight: 360; line-height: 24px; color: rgb(20,20,19); padding: 0 32px 0 8px; margin: 0; }
+.cm p { font-size: 16px; font-weight: 360; line-height: 26.4px; color: rgb(20,20,19); padding: 0 32px 0 8px; margin: 0; }
 .cm strong,.cm b { font-weight: 600; }
 .cm em { font-style: italic; }
 .cm del { text-decoration: line-through; opacity: 0.6; }
@@ -223,7 +223,8 @@ function ClaudeStyles() {
 /* ========== Print ========== */
 @media print {
   [data-ph] { display: none !important; }
-  .cm-wrap { padding: 0 !important; }
+  .cm-wrap { padding: 0 !important; overflow: visible !important; }
+  .cm-wrap > div { overflow: visible !important; }
   @page { margin: 2cm 2.5cm; }
   body { background: rgb(250,249,245) !important; color: rgb(20,20,19) !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .cm-cb { break-inside: avoid; }
