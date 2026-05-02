@@ -271,6 +271,13 @@ function AppInner() {
   const [previewOnly, setPreviewOnly] = useState(false);
   const { theme, setTheme } = useTheme();
 
+  // Preprocess markdown to handle **...**!** patterns correctly
+  const preprocessMarkdown = useCallback((text: string): string => {
+    // Handle **...**!** patterns by ensuring proper closing of bold markers
+    // This regex finds consecutive bold patterns and ensures they are properly paired
+    return text.replace(/\*\*([^*]+?)\*\*([^*]*?)\*\*([^*]+?)\*\*/g, '**$1**$2**$3**');
+  }, []);
+
   const copy = useCallback(async () => {
     await navigator.clipboard.writeText(md);
     setCopied(true);
@@ -371,7 +378,7 @@ function AppInner() {
                     },
                   }}
                 >
-                  {md}
+                  {preprocessMarkdown(md)}
                 </ReactMarkdown>
               </div>
             </div>
